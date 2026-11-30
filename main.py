@@ -7,6 +7,7 @@ health) and lands the payoff in the last few words: the desk has
 not cured the sitting at all, it has only promoted the chair.
 Pure standard library, fully deterministic: the same line, byte
 for byte, on every run. No network, no model call.
+Revised: economy gate keeps the line at 15-25 words.
 """
 
 import os
@@ -30,6 +31,7 @@ def main() -> None:
     assert line.endswith("."), "line must end with a period"
     assert line.count(".") == 1, "line must be exactly one sentence"
     assert len(line.split()) <= 25, "line must stay economical: every word earns its place"
+    assert len(line.split()) >= 15, "line must set something up: too short to land a payoff"
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
