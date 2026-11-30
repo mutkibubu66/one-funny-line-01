@@ -29,6 +29,7 @@ def main() -> None:
     assert line == line.strip(), "line must not have leading/trailing space"
     assert line.endswith("."), "line must end with a period"
     assert line.count(".") == 1, "line must be exactly one sentence"
+    assert len(line.split()) <= 25, "line must stay economical: every word earns its place"
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
